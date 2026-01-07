@@ -1,0 +1,113 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Cybersnov, including new features and bug fixes.
+---
+
+## Recent Updates
+
+Cybersnov releases new versions regularly to enhance your sales automation workflow. You receive automatic updates in the dashboard, but check this changelog for details on new features, improvements, and fixes related to prospect discovery, email verification, LinkedIn outreach, and lead management.
+
+<Callout kind="tip">
+  Enable notifications in your [dashboard](https://dashboard.example.com/settings/notifications) to stay informed about breaking changes and major releases.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get up and running with the latest features in under 5 minutes.
+  </Card>
+  <Card title="Release Notes" icon="book-open" href="#recent-updates">
+    Dive into detailed changelogs below.
+  </Card>
+  <Card title="Feedback" icon="message-circle" href="https://github.com/org/repo/issues" target="_blank">
+    Suggest features or report issues.
+  </Card>
+</Columns>
+
+<Update label="2024-10-15" description="v2.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added AI-powered LinkedIn message personalization to accelerate outreach by suggesting tailored icebreakers based on prospect profiles.
+- Introduced unified inbox filters for prioritizing high-intent leads from email and LinkedIn responses.
+
+## Improvements
+
+- Enhanced email warmup algorithms to achieve `<95%` deliverability rates across unlimited mailboxes.
+- Optimized prospect discovery to scrape 2x more verified emails from public sources.
+
+## Bug Fixes
+
+- Fixed intermittent LinkedIn connection drops during bulk outreach campaigns.
+- Resolved unified inbox sync delays for leads exceeding `>10,000` records.
+
+</Update>
+
+<Update label="2024-09-25" description="v2.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched unlimited mailboxes with one-click setup, allowing seamless rotation for cold outreach at scale.
+- Integrated primary inbox finder that verifies and reaches decision-maker emails with `>98%` accuracy.
+
+## Breaking Changes
+
+- Updated API endpoints for lead management; migrate to `https://api.example.com/v2/leads` (see [migration guide](/authentication#api-changes)).
+
+## Improvements
+
+- Sales CRM dashboard now supports custom pipelines for better lead tracking.
+
+## Bug Fixes
+
+- Patched email verification false positives in bulk prospect imports.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.9.0" tags={["bugfix", "improvement"]}>
+
+## Improvements
+
+- Boosted LinkedIn outreach speed by `50%` with parallel message sending.
+- Added real-time email warmup status monitoring in the dashboard.
+
+## Bug Fixes
+
+- Corrected unified inbox threading issues for multi-channel conversations (email + LinkedIn).
+- Fixed prospect export failures when handling datasets `>50MB`.
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to ensure you run the latest version of Cybersnov.
+
+<Steps>
+  <Step title="Check Current Version" icon="info">
+    Log in to your [dashboard](https://dashboard.example.com) and navigate to Settings {`>`} About.
+  </Step>
+  <Step title="Review Changes" icon="book-open">
+    Scan the updates above for any breaking changes or required migrations.
+  </Step>
+  <Step title="Update" icon="download">
+    Click the upgrade button in the dashboard. No downtime required for cloud-hosted plans.
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Test a sample outreach campaign to confirm new features work as expected.
+  </Step>
+</Steps>
+
+## Previous Releases
+
+For older changelogs, check the [full history](https://github.com/org/repo/releases). We prioritize sales automation enhancements like faster prospecting and reliable deliverability.
+
+<Expandable title="How We Version" default-open="false">
+
+Cybersnov follows semantic versioning:
+
+| Version | Impact | Example |
+|---------|--------|---------|
+| MAJOR   | Breaking changes | v2.0.0 |
+| MINOR   | New features | v2.1.0 |
+| PATCH   | Bug fixes | v1.9.1 |
+
+</Expandable>

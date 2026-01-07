@@ -1,0 +1,150 @@
+---
+title: Core Features Guide
+description: Explore the essential tools in Cybersnov for prospecting, outreach, and lead management to streamline your sales process.
+---
+
+## Overview
+
+Cybersnov provides an all-in-one sales automation platform that helps you discover prospects, verify contacts, run LinkedIn campaigns, and manage leads efficiently. You scale cold outreach with unlimited mailboxes and email warmups, all unified in one CRM.
+
+<Columns cols={3}>
+  <Card title="Prospect Discovery" icon="search" href="#prospect-discovery">
+    Find and enrich leads automatically.
+  </Card>
+  <Card title="Email Verification" icon="shield" href="#email-verification">
+    Ensure deliverability to primary inboxes.
+  </Card>
+  <Card title="LinkedIn Outreach" icon="users" href="#linkedin-outreach">
+    Accelerate campaigns on LinkedIn.
+  </Card>
+</Columns>
+
+<Card title="Unified Inbox" icon="inbox" href="#unified-inbox" horizontal cta="Learn More">
+  Centralize all communications.
+</Card>
+
+## Prospect Discovery
+
+<Callout kind="info">
+  Start by discovering high-quality prospects to fuel your pipeline.
+</Callout>
+
+You search for leads using advanced filters like industry, job title, and location. Cybersnov enriches data with company details, phone numbers, and social profiles.
+
+### Enrich Prospects via API
+
+Integrate prospecting into your workflow.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/prospects/enrich', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${YOUR_API_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      emails: ['lead@example.com'],
+      company: 'Acme Corp'
+    })
+  });
+  const data = await response.json();
+  console.log(data.prospects);
+  ```
+  ```python
+  import requests
+
+  headers = {
+      'Authorization': f'Bearer {YOUR_API_KEY}',
+      'Content-Type': 'application/json'
+  }
+  payload = {
+      'emails': ['lead@example.com'],
+      'company': 'Acme Corp'
+  }
+  response = requests.post('https://api.example.com/v1/prospects/enrich', json=payload, headers=headers)
+  print(response.json()['prospects'])
+  ```
+</CodeGroup>
+
+## Email Verification
+
+Verify emails to reach primary inboxes and avoid bounces.
+
+<Tabs>
+  <Tab title="Bulk Verification" icon="upload">
+    Upload CSV files directly in the dashboard for instant checks.
+    
+    <Steps>
+      <Step title="Upload File" icon="upload">
+        Select your CSV with email columns.
+      </Step>
+      <Step title="Run Verification" icon="play">
+        Process up to `{100000}` emails at once.
+      </Step>
+      <Step title="Download Results" icon="download">
+        Get verified list with scores.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Single Check" icon="check">
+    Use the API for real-time verification.
+    
+    <ParamField path="email" param-type="string" required="true">
+      Target email address.
+    </ParamField>
+    
+    ```javascript
+    const verify = await fetch('https://api.example.com/v1/emails/verify?email=lead@example.com', {
+      headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` }
+    });
+    ```
+  </Tab>
+</Tabs>
+
+## LinkedIn Outreach
+
+Accelerate campaigns with automated messaging and connection requests.
+
+You set up sequences that send personalized messages, follow-ups, and track responses. Unlimited warmups ensure high deliverability.
+
+<Expandable title="Campaign Setup Steps" default-open="true">
+
+1. Choose your target audience from enriched prospects.
+2. Craft message templates with dynamic fields like `{firstName}`.
+3. Schedule sends and monitor engagement.
+
+```mermaid
+sequenceDiagram
+    You->>Cybersnov: Upload Prospects
+    Cybersnov->>LinkedIn: Send Connections
+    LinkedIn->>Cybersnov: Responses
+    Cybersnov->>You: Notifications
+```
+
+</Expandable>
+
+## Unified Inbox
+
+Manage all leads in one place. Track emails, LinkedIn replies, and calls with a shared inbox.
+
+<Callout kind="tip">
+  Use labels and filters to prioritize hot leads and automate replies.
+</Callout>
+
+Features include real-time notifications, conversation history, and CRM export.
+
+| Feature | Description | Benefit |
+|---------|-------------|---------|
+| Multi-channel | Emails + LinkedIn + Calls | Single view |
+| Automation | Auto-replies & tags | Save time |
+| Reporting | Open rates & replies | Optimize campaigns |
+
+<Columns cols={2}>
+  <Card title="Integrate with CRM" icon="database" href="https://dashboard.example.com/integrations">
+    Sync to Salesforce or HubSpot.
+  </Card>
+  <Card title="Analytics Dashboard" icon="bar-chart-3" href="https://dashboard.example.com/analytics">
+    Track campaign performance.
+  </Card>
+</Columns>

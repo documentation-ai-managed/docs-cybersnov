@@ -1,0 +1,149 @@
+---
+title: Integrations and Connections
+description: Connect Cybersnov with third-party tools to enhance your sales automation and outreach capabilities.
+---
+
+## Overview
+
+Cybersnov integrates seamlessly with popular tools to supercharge your sales workflows. Set up LinkedIn for automated outreach, connect email providers for reliable sending, and sync leads with CRMs like HubSpot or Salesforce. These connections enable unlimited mailboxes, email warmups, and unified inbox management.
+
+<Columns cols={3}>
+  <Card title="LinkedIn" icon="users" href="#linkedin-integration">
+    Automate prospecting and messaging on LinkedIn.
+  </Card>
+  <Card title="Email Providers" icon="mail" href="#email-providers">
+    Configure Gmail, Outlook, or custom SMTP with webhooks.
+  </Card>
+  <Card title="CRM Sync" icon="database" href="#crm-sync">
+    Push leads to HubSpot, Salesforce, or Pipedrive.
+  </Card>
+</Columns>
+
+## LinkedIn API Integration
+
+Connect Cybersnov to LinkedIn's API to accelerate outreach. You gain access to profile data, connection requests, and messaging.
+
+<Steps>
+  <Step title="Create LinkedIn App" icon="settings">
+    Log in to the LinkedIn Developer Portal. Create a new app and note your `client_id` and `client_secret`.
+  </Step>
+  <Step title="Generate OAuth Token" icon="key">
+    Use the OAuth 2.0 flow. Redirect users to authorize.
+  </Step>
+  <Step title="Configure in Cybersnov" icon="plug">
+    Navigate to Dashboard > Integrations > LinkedIn. Paste your credentials and test the connection.
+  </Step>
+</Steps>
+
+```javascript
+// Example OAuth request
+const tokenResponse = await fetch('https://www.linkedin.com/oauth/v2/accessToken', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+  body: `grant_type=authorization_code&code=${code}&redirect_uri=${redirectUri}&client_id=${clientId}&client_secret=${clientSecret}`
+});
+```
+
+<Callout kind="tip">
+  Store tokens securely. Refresh them every 60 days using the refresh token endpoint.
+</Callout>
+
+## Email Service Providers and Webhooks
+
+Configure your preferred email provider for sending campaigns. Cybersnov supports unlimited mailboxes with automatic warmups.
+
+<Tabs>
+  <Tab title="Gmail" icon="mail">
+    <Steps>
+      <Step title="Enable API">
+        Go to Google Cloud Console, enable Gmail API, and create OAuth credentials.
+      </Step>
+      <Step title="Add to Cybersnov">
+        In Integrations > Email, select Gmail and authorize.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Custom SMTP" icon="terminal">
+    Enter your SMTP details: host `smtp.yourprovider.com`, port `587`, username `your-email@domain.com`, password `YOUR_APP_PASSWORD`.
+  </Tab>
+  <Tab title="Webhooks" icon="zap">
+    Set up incoming webhooks for bounce handling.
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  // Webhook endpoint example
+  app.post('/webhook', (req, res) => {
+    const { event, emailId } = req.body;
+    if (event === 'bounce') {
+      // Update Cybersnov lead status
+      fetch('https://api.cybersnov.com/v1/leads/update', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${YOUR_API_KEY}` },
+        body: JSON.stringify({ id: emailId, status: 'bounced' })
+      });
+    }
+    res.status(200).send('OK');
+  });
+  ```
+  ```python
+  # Webhook handler
+  from flask import Flask, request
+
+  app = Flask(__name__)
+
+  @app.route('/webhook', methods=['POST'])
+  def webhook():
+      data = request.json
+      event, email_id = data['event'], data['emailId']
+      if event == 'bounce':
+          requests.post('https://api.cybersnov.com/v1/leads/update',
+                       json={'id': email_id, 'status': 'bounced'},
+                       headers={'Authorization': f'Bearer {YOUR_API_KEY}'})
+      return 'OK', 200
+  ```
+</CodeGroup>
+
+## Syncing with External CRMs
+
+Sync Cybersnov leads bidirectionally with your CRM. Supported platforms include HubSpot, Salesforce, and Pipedrive.
+
+| CRM       | Sync Direction | Setup Time | Key Fields Synced          |
+|-----------|----------------|------------|----------------------------|
+| HubSpot  | Bi-directional | 5 minutes | Name, Email, Status, Notes |
+| Salesforce | Outbound only | 10 minutes| Lead ID, Company, Phone   |
+| Pipedrive| Bi-directional | 5 minutes | Person, Deal, Activities  |
+
+<Expandable title="Advanced CRM Mapping" default-open="false">
+  Customize field mappings in Dashboard > Integrations > CRM. Map Cybersnov `leadScore` to HubSpot custom properties.
+</Expandable>
+
+### HubSpot Setup Example
+
+<ParamField path="leads" param-type="object" required="true">
+  Array of leads to sync.
+</ParamField>
+
+<ParamField header="X-HubSpot-Api-Version" param-type="string">
+  Set to `2022-07-05`.
+</ParamField>
+
+```bash
+curl -X POST https://api.hubapi.com/crm/v3/objects/contacts \
+  -H "Authorization: Bearer YOUR_HUBSPOT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '[{"properties": {"email": "prospect@example.com", "lifetimerevenue": 1000}}]'
+```
+
+## Next Steps
+
+Explore automation workflows next.
+
+<Card title="Automation Workflows" icon="zap" href="/automation">
+  Build sequences combining integrations.
+</Card>
+
+<Card title="API Reference" icon="code" href="/api-reference">
+  Full API docs for custom integrations.
+</Card>

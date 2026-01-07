@@ -1,0 +1,165 @@
+---
+title: Introduction to Cybersnov
+description: Discover the all-in-one sales automation platform that helps you scale cold outreach with prospect discovery, email verification, LinkedIn acceleration, and unified lead management.
+---
+
+## Overview
+
+Cybersnov empowers you to scale cold outreach effortlessly. You discover new prospects, verify emails, deliver messages to primary inboxes, accelerate LinkedIn outreach, and manage all leads in a unified inbox. With unlimited mailboxes and email warmups included, you handle high-volume campaigns without extra costs or limits.
+
+## Key Features
+
+Cybersnov combines everything into one platform. You get unlimited resources to focus on sales growth.
+
+<Columns cols={3}>
+
+<Card title="Prospect Discovery" icon="search" href="/discovery">
+
+Find targeted leads from millions of verified contacts across industries.
+
+</Card>
+
+<Card title="Unlimited Mailboxes & Warmups" icon="mail" href="/mailboxes">
+
+Send from unlimited mailboxes with built-in warmups to boost deliverability.
+
+</Card>
+
+<Card title="LinkedIn Acceleration" icon="linkedin" href="/linkedin">
+
+Automate personalized outreach on LinkedIn at scale.
+
+</Card>
+
+<Card title="Unified Inbox" icon="inbox" href="/inbox">
+
+Manage replies, leads, and conversations from all channels in one place.
+
+</Card>
+
+</Columns>
+
+<Callout kind="success">
+
+Start scaling today—sign up free and import your first leads in minutes.
+
+</Callout>
+
+## Quick Start
+
+Get up and running with Cybersnov in four simple steps. No credit card required for the trial.
+
+<Steps>
+
+<Step title="Sign Up" icon="user-plus">
+
+Create your account at `https://app.cybersnov.com/register`.
+
+Enter your business email and verify instantly.
+
+</Step>
+
+<Step title="Add Mailbox" icon="mail">
+
+Connect your Gmail, Outlook, or custom SMTP.
+
+Enable automatic warmup to prepare for sending.
+
+````bash
+# Example SMTP config
+smtp.host: smtp.gmail.com
+smtp.port: 587
+smtp.user: your-email@gmail.com
+smtp.pass: `YOUR_APP_PASSWORD`
+````
+
+</Step>
+
+<Step title="Discover Prospects" icon="search">
+
+Use the discovery tool to find leads.
+
+Filter by industry, role, and location.
+
+</Step>
+
+<Step title="Launch Outreach" icon="rocket">
+
+Build your campaign, personalize messages, and schedule sends.
+
+Monitor performance in real-time.
+
+</Step>
+
+</Steps>
+
+## Integrate with Your Stack
+
+Connect Cybersnov to your tools using the REST API. Here's a quick example to fetch prospects.
+
+<CodeGroup tabs="JavaScript,Python">
+
+````javascript
+const response = await fetch('https://api.example.com/v1/prospects', {
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+  }
+});
+const prospects = await response.json();
+console.log(prospects);
+````
+
+````python
+import requests
+
+response = requests.get(
+  'https://api.example.com/v1/prospects',
+  headers={
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+  }
+)
+prospects = response.json()
+print(prospects)
+````
+
+</CodeGroup>
+
+## Next Steps
+
+Ready to dive deeper? Choose your path.
+
+<Columns cols={2}>
+
+<Card title="Quickstart Guide" icon="book-open" href="/quickstart">
+
+Complete setup and send your first campaign.
+
+</Card>
+
+<Card title="Authentication" icon="key" href="/authentication">
+
+Secure your API access and manage tokens.
+
+</Card>
+
+<Card title="API Reference" icon="code" href="/api">
+
+Explore full endpoints for custom integrations.
+
+</Card>
+
+<Card title="Changelog" icon="git-branch" href="/changelog">
+
+Stay updated with the latest features.
+
+</Card>
+
+</Columns>
+
+<Callout kind="tip">
+
+Need help? Check the [full documentation](/introduction) or contact support at `support@cybersnov.com`.
+
+</Callout>

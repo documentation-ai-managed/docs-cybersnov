@@ -1,0 +1,143 @@
+---
+title: Getting Started with Cybersnov
+description: Set up your Cybersnov account and complete your first sales automation workflow in minutes.
+---
+
+## Prerequisites
+
+Before starting, ensure you have:
+
+- A valid email address for account verification
+- Access to your email provider (Gmail, Outlook, or custom SMTP)
+- A CSV file with prospect data (name, email, company)
+
+<Callout kind="info">
+
+Cybersnov offers unlimited mailboxes and warmups. No credit card required for the free trial.
+
+</Callout>
+
+## Create and Verify Your Account
+
+Sign up in under 2 minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://dashboard.example.com/register` and enter your email and password.
+    
+    Confirm your email via the verification link sent to your inbox.
+  </Step>
+  <Step title="Complete Onboarding" icon="check-circle">
+    Log in to the dashboard at `https://dashboard.example.com`.
+    
+    Set your team name and default timezone.
+  </Step>
+</Steps>
+
+## Configure Mailboxes and Email Warmups
+
+Connect your first mailbox to start sending campaigns.
+
+<Tabs>
+  <Tab title="Gmail" icon="mail">
+    <Steps>
+      <Step title="Add Gmail" icon="plus">
+        Navigate to **Mailboxes** > **Add Mailbox**.
+        
+        Enter your Gmail credentials and enable 2FA app password.
+      </Step>
+      <Step title="Enable Warmup" icon="zap">
+        Toggle **Auto Warmup** on. Cybersnov simulates human-like sending patterns.
+        
+        Set warmup duration to 14 days for optimal deliverability.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Custom SMTP" icon="settings">
+    <Steps>
+      <Step title="Configure SMTP" icon="cog">
+        In **Mailboxes**, select **Custom SMTP**.
+        
+        Use these settings:
+        
+        | Field       | Value                  |
+        |-------------|------------------------|
+        | Host        | `smtp.yourprovider.com`|
+        | Port        | `587`                  |
+        | Username    | `your-username`        |
+        | Password    | `YOUR_SMTP_PASSWORD`   |
+      </Step>
+      <Step title="Start Warmup" icon="flame">
+        Enable warmup and monitor progress in the dashboard.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+
+Monitor warmup status daily. Aim for `<1%` bounce rate before campaigns.
+
+</Callout>
+
+## Import Your First Prospects
+
+Add leads via CSV upload or API.
+
+<CodeGroup tabs="CSV Upload,API">
+  ```csv
+  name,email,company,position
+  John Doe,john@acme.com,Acme Corp,CEO
+  Jane Smith,jane@techco.com,TechCo,CTO
+  Bob Johnson,bob@startup.io,Startup Inc,Founder
+  ```
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/prospects', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      prospects: [
+        { name: 'John Doe', email: 'john@acme.com', company: 'Acme Corp' },
+        { name: 'Jane Smith', email: 'jane@techco.com', company: 'TechCo' }
+      ]
+    })
+  });
+  
+  const data = await response.json();
+  console.log(data);
+  ```
+</CodeGroup>
+
+<ParamField path="prospects" param-type="array" required="true">
+  Array of prospect objects with `name`, `email`, and `company`.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token from your dashboard API settings.
+</ParamField>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Launch Campaign" icon="rocket" href="/campaigns">
+    Create your first email sequence.
+  </Card>
+  <Card title="LinkedIn Outreach" icon="users" href="/linkedin">
+    Automate connection requests.
+  </Card>
+  <Card title="Unified Inbox" icon="inbox" href="/inbox">
+    Manage replies in one place.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+- **Email not warming up?** Check SMTP credentials and firewall settings.
+- **Prospect import failed?** Ensure CSV uses UTF-8 encoding and no extra quotes.
+
+</Expandable>
+
+You're now ready to scale your outreach with Cybersnov!
